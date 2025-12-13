@@ -1,10 +1,16 @@
 from stats import returnWords, getLetterCounts, dictToList
+import sys 
+
 
 def sort_on(items):
   return items["val"]
 
+if not len(sys.argv) >= 2:
+  print("Usage: python3 main.py <path_to_book>")
+  sys.exit(1)
 
-with open("./books/frankenstein.txt") as f:
+
+with open(sys.argv[1]) as f:
   book = f.read()
   print("============ BOOKBOT ============")
   print("Analyzing book found at books/frankenstein.txt...")
